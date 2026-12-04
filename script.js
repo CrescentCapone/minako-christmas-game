@@ -257,10 +257,11 @@
   }
 
   function clearModeClasses() {
-    storyScreen.classList.remove("transition-mode","card-mode");
+    storyScreen.classList.remove("transition-mode","card-mode","photo-mode","ending-mode");
     dialogueArea.style.display="";
     nextBtn.classList.remove("hidden");
     choicesEl.classList.add("hidden");
+    nextBtn.textContent="▼";
   }
   function showLine(item) {
     clearModeClasses();
@@ -269,7 +270,14 @@
     dialogueEl.textContent=item.text||"";
     choicesEl.classList.add("hidden"); choicesEl.innerHTML="";
     if (item.cast) setScene(null,item.cast,item.props||[]);
-    else if (item.props) { propLayer.innerHTML=""; item.props.forEach(addProp); }
+    else if (item.props) {
+      propLayer.innerHTML="";
+      item.props.forEach(addProp);
+      if (item.props.some(p=>p.file===propFiles.group)) {
+        storyScreen.classList.add("photo-mode");
+        dialogueArea.style.display="none";
+      }
+    }
     if (item.speaker==="NARRATOR" && item.text.includes("SFX: WHOOSH")) playSfx("sfx_whoosh.mp3");
     if (item.speaker==="NARRATOR" && item.text.includes("swings with all her might")) playSfx("sfx_baseball_hit.mp3");
     if (item.speaker==="NARRATOR" && item.text.includes("KABOOM")) playSfx("sfx_fireworks.mp3");
@@ -408,9 +416,8 @@
     if(item.path===A+"Credits.png") {
       current.nextAction=()=>location.reload();
     } else {
+      storyScreen.classList.add("ending-mode");
       current.nextAction=()=>showCredits();
-      nextBtn.classList.remove("hidden");
-      nextBtn.textContent="▼";
     }
   }
   function showCredits() {
@@ -424,6 +431,9 @@
   $("start-button").addEventListener("click",startGame);
   nextBtn.addEventListener("click",advance);
   dialogueEl.addEventListener("click",advance);
+  $("scene").addEventListener("click",e=>{
+    if (screenMode==="card" && !e.target.closest("button")) advance();
+  });
   $("music-toggle").addEventListener("click",()=>{
     musicEnabled=!musicEnabled;
     $("music-toggle").textContent=musicEnabled?"♫":"♪̸";

@@ -42,8 +42,8 @@ button { font: inherit; cursor: pointer; }
 .prop.manga.left { left: 28%; right: auto; }
 .prop.trophy { width: 20% !important; max-height: 62%; }
 .prop.decoration { width: 34% !important; max-width: 36%; max-height: 75%; }
-.prop.baseball { width: 30% !important; max-width: 32%; max-height: 68%; }
-.prop.photo { left: 50%; bottom: 2%; width: 90% !important; max-width: 90%; max-height: 96%; transform: translateX(-50%); object-fit: contain; z-index: 8; }
+.prop.baseball { width: 46% !important; max-width: 48%; max-height: 84%; }
+.prop.photo { inset: 1.5% 2%; left: 2%; top: 1.5%; bottom: 1.5%; width: 96% !important; height: 97%; max-width: 96%; max-height: 97%; transform: none; object-fit: contain; object-position: center; z-index: 8; }
 .scene-overlay { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgba(0,0,0,.24); color: white; font-size: clamp(2rem,7vw,5rem); font-weight: 900; text-shadow: 0 4px 15px #000; }
 .dialogue-area { position: relative; z-index: 6; padding: 13px 22px 16px; min-height: 150px; background: var(--panel); border-top: 2px solid rgba(246,213,139,.75); }
 .speaker { display: inline-block; min-width: 120px; padding: 5px 13px; margin-top: -28px; margin-bottom: 7px; background: #f2cb83; color: #392033; font-size: .8rem; font-weight: 900; letter-spacing: .06em; border-radius: 6px 6px 0 0; }
@@ -64,11 +64,26 @@ button { font: inherit; cursor: pointer; }
 
 /* Ending cards and credits already contain their own lettering. */
 .story-screen.card-mode { grid-template-rows: 52px minmax(0,1fr) 0 28px; }
-.story-screen.card-mode .dialogue-area { display: none; }
-.story-screen.card-mode .scene { background: #100d18; }
+.story-screen.card-mode .dialogue-area,
+.story-screen.photo-mode .dialogue-area { display: none !important; }
+.story-screen.card-mode .scene { background: #100d18; cursor: pointer; }
 .story-screen.card-mode .background { object-fit: contain; }
+.story-screen.photo-mode { grid-template-rows: 52px minmax(0,1fr) 0 28px; }
+.story-screen.photo-mode .scene { background: #000; }
+.story-screen.ending-mode #restart-button {
+  border-color: #f6d58b;
+  color: #241629;
+  background: linear-gradient(135deg, #ffe7a8, #dca75e);
+  box-shadow: 0 0 0 2px rgba(246,213,139,.22), 0 0 18px rgba(246,213,139,.55);
+  animation: restart-pulse 1.5s ease-in-out infinite;
+}
+.story-screen.ending-mode #restart-button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 0 3px rgba(246,213,139,.3), 0 0 24px rgba(246,213,139,.75);
+}
 @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes bob { 50% { transform: translateY(4px); } }
+@keyframes restart-pulse { 50% { box-shadow: 0 0 0 3px rgba(246,213,139,.28), 0 0 24px rgba(246,213,139,.75); } }
 @media (max-width: 700px) {
   body { padding: 0; }
   .game-shell { width: 100%; height: 100dvh; min-height: 100dvh; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; }
@@ -79,5 +94,5 @@ button { font: inherit; cursor: pointer; }
   .bottom-bar { padding: 0 10px; font-size: .55rem; }
   .primary-button { right: 6%; top: auto; bottom: 9%; transform: none; }
   .primary-button:hover { transform: translateY(-2px); }
-  .prop.photo { width: 96% !important; max-width: 96%; }
+  .prop.photo { inset: 1% 1%; left: 1%; top: 1%; bottom: 1%; width: 98% !important; height: 98%; max-width: 98%; max-height: 98%; }
 }
