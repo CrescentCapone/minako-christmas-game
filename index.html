@@ -10,15 +10,8 @@
 <body>
   <main id="game" class="game-shell">
     <section id="title-screen" class="title-screen">
-      <img class="title-art" src="Illustrations/Title_Card.png" alt="A Christmas Special for -Minako"
-           onerror="this.style.display='none'">
-      <div class="title-copy">
-        <p class="eyebrow">A short Christmas visual novel</p>
-        <h1>A Christmas Special<br><span>for -Minako</span></h1>
-        <p class="title-subtitle">Home runs, plot twists and exactly the right amount of explosions.</p>
-        <button id="start-button" class="primary-button">Start game</button>
-      </div>
-      <p class="title-footer">A fan-made holiday gift · Best enjoyed with sound</p>
+      <img class="title-art" src="Illustrations/Title_Card.png" alt="">
+      <button id="start-button" class="primary-button">Start game</button>
     </section>
 
     <section id="story-screen" class="story-screen hidden" aria-live="polite">
@@ -35,7 +28,7 @@
         <div id="character-layer" class="character-layer"></div>
         <div id="overlay" class="scene-overlay hidden"></div>
       </div>
-      <div class="dialogue-area">
+      <div class="dialogue-area" id="dialogue-area">
         <div id="speaker" class="speaker"></div>
         <div class="dialogue-row">
           <p id="dialogue" class="dialogue"></p>
@@ -49,7 +42,6 @@
       </div>
     </section>
   </main>
-
   <audio id="music-player" loop preload="none"></audio>
   <audio id="sfx-player" preload="none"></audio>
   <script src="script.js"></script>
