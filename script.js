@@ -12,7 +12,7 @@
   const chars = {
     minako: {
       happy:C+"Minako_Happy_Smiling.png", excited:C+"Minako_Excited_Confident_Determined.png",
-      surprised:C+"Minako_Surprised.png", affection:C+"Minako_Affectionate_Embarrassed.png"
+      surprised:C+"Minako_Surprised.png", affection:C+"Minako_Affectionate_Embarrased.png"
     },
     wendoka:{normal:C+"Wendoka_Normal_Welcoming.png",annoyed:C+"Wendoka_Annoyed_Shouting.png",exasperated:C+"Wendoka_Exasperated.png"},
     dhruvik:{normal:C+"Dhruvik_Normal.png",angry:C+"Dhruvik_Angry_Shouting.png",panicked:C+"Dhruvik_Panicked.png"},
@@ -257,7 +257,7 @@
   }
 
   function clearModeClasses() {
-    storyScreen.classList.remove("transition-mode","card-mode","photo-mode","ending-mode");
+    storyScreen.classList.remove("transition-mode","card-mode","photo-mode","ending-mode","credits-mode");
     dialogueArea.style.display="";
     nextBtn.classList.remove("hidden");
     choicesEl.classList.add("hidden");
@@ -414,9 +414,9 @@
     choicesEl.classList.add("hidden");nextBtn.classList.add("hidden");
     $("chapter-label").textContent=item.label||"";
     if(item.path===A+"Credits.png") {
+      storyScreen.classList.add("credits-mode");
       current.nextAction=()=>location.reload();
     } else {
-      storyScreen.classList.add("ending-mode");
       current.nextAction=()=>showCredits();
     }
   }
@@ -432,7 +432,7 @@
   nextBtn.addEventListener("click",advance);
   dialogueEl.addEventListener("click",advance);
   $("scene").addEventListener("click",e=>{
-    if (screenMode==="card" && !e.target.closest("button")) advance();
+    if ((screenMode==="card" || storyScreen.classList.contains("photo-mode")) && !e.target.closest("button")) advance();
   });
   $("music-toggle").addEventListener("click",()=>{
     musicEnabled=!musicEnabled;
